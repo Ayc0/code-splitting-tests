@@ -22,7 +22,7 @@ And we test this using 4 different scenarios
 
 |                                                              |                          `esbuild`                          |      `parcel`      |      `rollup`       |                                    `rspack`                                    |         `vite`          |      `rolldown`      |                                  `rsbuild`                                   |             `bun`             |
 | ------------------------------------------------------------ | :---------------------------------------------------------: | :----------------: | :-----------------: | :----------------------------------------------------------------------------: | :---------------------: | :------------------: | :--------------------------------------------------------------------------: | :---------------------------: |
-| Compilation time (avg on 25 runs) | 18.2ms<br>(±2.26ms) | 48.1ms<br>(±6.34ms) | 41.5ms<br>(±0.756ms) | 41.3ms<br>(±3.64ms) | 49.0ms<br>(±1.13ms) | 13.2ms<br>(±3.63ms) | 68.4ms<br>(±2.43ms) | 39.5ms<br>(±5.56ms) <tr></tr>  |
+| Compilation time (avg on 25 runs) | 17.2ms<br>(±1.64ms) | 45.4ms<br>(±4.28ms) | 43.6ms<br>(±4.60ms) | 40.5ms<br>(±3.95ms) | 53.9ms<br>(±4.75ms) | 19.8ms<br>(±4.76ms) | 68.2ms<br>(±5.81ms) | 38.7ms<br>(±4.08ms) <tr></tr>  |
 | <pre>const { bar } = require('./foo')</pre>                  |                             ❌                              |         ✅         |         ❌          | ✅<br>[`>=2.0.0-beta.6`](https://github.com/web-infra-dev/rspack/issues/11226) |           ❌            |          ❌          | ✅<br>[`>=2.0.0-beta.8`](https://github.com/web-infra-dev/rsbuild/pull/7307) |         ❌ <tr></tr>          |
 | <pre>import { bar } from './foo'</pre>                       |                             ✅                              |         ✅         |         ✅          |                                       ✅                                       |           ✅            |          ✅          |                                      ✅                                      |         ✅ <tr></tr>          |
 | <pre>const { bar } =&#13;  await import('./foo')</pre>       | ❌<br>[#4255](https://github.com/evanw/esbuild/issues/4255) |         ✅         |         ✅          |                                       ✅                                       |           ✅            |          ✅          |                                      ✅                                      |         ❌ <tr></tr>          |
@@ -148,66 +148,66 @@ Those have been ported in the table before, but the last benchmark is available 
 <details><summary>Values</summary>
 
 ```benchmark
-🎉 Benchmark completed in 7.17 seconds
-📄 Results saved to: benchmarks/results-2026-11-28T09:10:02.232Z.csv
+🎉 Benchmark completed in 6.91 seconds
+📄 Results saved to: benchmarks/results-2026-11-28T09:28:39.646Z.csv
 
 📊 Summary Statistics on 10 CPUs Apple M1 Max:
 ==================================================
 esbuild (esbuild@0.28.2):
-  Average: 18.2ms
-  Median:  17.6ms
-  Stddev:  2.26ms
+  Average: 17.2ms
+  Median:  16.7ms
+  Stddev:  1.64ms
   Min:     15.1ms
-  Max:     25.5ms
+  Max:     20.9ms
 
 parcel (parcel@3.0.0-alpha.4):
-  Average: 48.1ms
-  Median:  45.8ms
-  Stddev:  6.34ms
-  Min:     40.4ms
-  Max:     62.8ms
+  Average: 45.4ms
+  Median:  44.8ms
+  Stddev:  4.28ms
+  Min:     39.7ms
+  Max:     59.9ms
 
-rollup (rollup@4.64.6):
-  Average: 41.5ms
-  Median:  41.4ms
-  Stddev:  0.756ms
-  Min:     40.2ms
-  Max:     42.9ms
+rollup (rollup@4.68.8):
+  Average: 43.6ms
+  Median:  42.7ms
+  Stddev:  4.60ms
+  Min:     40.8ms
+  Max:     65.1ms
 
-rspack (@rspack/core@2.2.9):
-  Average: 41.3ms
-  Median:  40.2ms
-  Stddev:  3.64ms
-  Min:     37.3ms
-  Max:     51.8ms
+rspack (@rspack/core@2.3.4):
+  Average: 40.5ms
+  Median:  39.5ms
+  Stddev:  3.95ms
+  Min:     36.4ms
+  Max:     54.6ms
 
-vite (vite@8.3.4):
-  Average: 49.0ms
-  Median:  48.8ms
-  Stddev:  1.13ms
-  Min:     47.2ms
-  Max:     52.7ms
+vite (vite@8.3.8):
+  Average: 53.9ms
+  Median:  52.6ms
+  Stddev:  4.75ms
+  Min:     51.3ms
+  Max:     75.3ms
 
-rolldown (rolldown@1.2.13):
-  Average: 13.2ms
-  Median:  12.0ms
-  Stddev:  3.63ms
-  Min:     9.26ms
-  Max:     25.2ms
+rolldown (rolldown@1.3.3):
+  Average: 19.8ms
+  Median:  18.2ms
+  Stddev:  4.76ms
+  Min:     13.1ms
+  Max:     32.2ms
 
-rsbuild (@rsbuild/core@2.2.13):
-  Average: 68.4ms
-  Median:  67.7ms
-  Stddev:  2.43ms
-  Min:     65.2ms
-  Max:     73.5ms
+rsbuild (@rsbuild/core@2.3.4):
+  Average: 68.2ms
+  Median:  66.3ms
+  Stddev:  5.81ms
+  Min:     64.1ms
+  Max:     93.5ms
 
 bun (bun@1.3.9):
-  Average: 39.5ms
+  Average: 38.7ms
   Median:  37.9ms
-  Stddev:  5.56ms
-  Min:     32.9ms
-  Max:     55.1ms
+  Stddev:  4.08ms
+  Min:     31.8ms
+  Max:     48.4ms
 
 ```
 
