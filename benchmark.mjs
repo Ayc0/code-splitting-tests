@@ -23,14 +23,14 @@ const NUM_RUNS = 25;
  * @type {Bundler[]}
  */
 const BUNDLERS = [
-    { name: 'esbuild', package: 'esbuild' },
-    { name: 'parcel', package: '@parcel/core' },
-    { name: 'rollup', package: 'rollup' },
-    { name:  'rspack', package: '@rspack/core' },
-    { name: 'vite', package: 'vite' },
-    { name: 'rolldown', package: 'rolldown' },
-    { name: 'rsbuild', package: '@rsbuild/core' },
-    { name: 'bun', package: 'bun' },
+    { name: 'esbuild', package: /** @type {const} */ ('esbuild') },
+    { name: 'parcel', package: /** @type {const} */ ('parcel') },
+    { name: 'rollup', package: /** @type {const} */ ('rollup') },
+    { name: 'rspack', package: /** @type {const} */ ('@rspack/core') },
+    { name: 'vite', package: /** @type {const} */ ('vite') },
+    { name: 'rolldown', package: /** @type {const} */ ('rolldown') },
+    { name: 'rsbuild', package: /** @type {const} */ ('@rsbuild/core') },
+    { name: 'bun', package: /** @type {const} */ ('bun') },
 ].map(bundler => {
     let version;
     if (bundler.package === 'bun') {
@@ -105,7 +105,7 @@ function runTest(runNumber) {
 
         return runResults;
     } catch (error) {
-        console.error(`❌ Error running test ${runNumber}:`, error.message);
+        console.error(new Error(`❌ Error running test ${runNumber}:`, { cause: error }));
 
         // Return null values for this run
 
@@ -177,7 +177,7 @@ function computeStatistics(results) {
             timings.reduce((cumDev, t) => cumDev + Math.pow(t - avg, 2), 0) / timings.length
         );
 
-        statistics.push({ bundler, metric: { avg, median, stddev, min, max }});
+        statistics.push({ bundler, metric: { avg, median, stddev, min, max } });
     }
 
     return statistics
@@ -272,7 +272,7 @@ async function main() {
         fs.writeFileSync(csvFilename, csvContent);
         logs.push(`📄 Results saved to: ${csvFilename}`);
     } catch (error) {
-        console.error('❌ Error saving CSV file:', error.message);
+        console.error(new Error('❌ Error saving CSV file:', { cause: error }));
     }
 
     // Display summary
