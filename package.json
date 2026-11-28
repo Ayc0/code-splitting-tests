@@ -20,13 +20,11 @@
   ],
   "devDependencies": {
     "@datadog/datadog-ci": "^5.25.0",
-    "@parcel/config-default": "2.16.4",
-    "@parcel/core": "2.16.4",
     "@rollup/plugin-commonjs": "29.0.3",
     "@rsbuild/core": "2.2.13",
     "@rspack/core": "2.2.9",
     "esbuild": "0.28.2",
-    "parcel": "2.16.4",
+    "parcel": "3.0.0-alpha.4",
     "rolldown": "1.2.13",
     "rollup": "4.64.6",
     "vite": "8.3.4"
