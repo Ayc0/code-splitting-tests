@@ -20,7 +20,7 @@
   ],
   "devDependencies": {
     "@datadog/datadog-ci": "^5.25.0",
-    "@rollup/plugin-commonjs": "29.0.3",
+    "@rollup/plugin-commonjs": "29.1.2",
     "@rsbuild/core": "2.3.4",
     "@rspack/core": "2.3.4",
     "esbuild": "0.28.2",
