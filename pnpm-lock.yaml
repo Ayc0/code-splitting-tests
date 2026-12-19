@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@datadog/datadog-ci':
-        specifier: ^5.25.0
-        version: 5.29.0
+        specifier: ^5.30.0
+        version: 5.30.0
       '@rollup/plugin-commonjs':
         specifier: 29.0.3
         version: 29.0.3(rollup@4.68.8)
@@ -218,8 +218,8 @@ importers:
 
 packages:
 
-  '@datadog/datadog-ci@5.29.0':
-    resolution: {integrity: sha512-hHEI/DI+GHZTNmdiyJB8vrCGSiB1T63ScnlUBJ5bY8CFxpXBLy0eCOggYbAKgEINP9zMnRUF6DztLl9ddIdH1Q==}
+  '@datadog/datadog-ci@5.30.0':
+    resolution: {integrity: sha512-PF7zRZKLVzbxih8nUKAvWSG7HyIXsxopuHCeHSMlOTvsyELS3U0Quck+l3Y7XMcqGqlsGIdE16gKpSisEU5yIQ==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -1271,7 +1271,7 @@ packages:
 
 snapshots:
 
-  '@datadog/datadog-ci@5.29.0': {}
+  '@datadog/datadog-ci@5.30.0': {}
 
   '@emnapi/core@2.0.0-beta.2':
     dependencies:
